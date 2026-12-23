@@ -24,4 +24,17 @@ Prompts and replies are screened for secrets before anything is stored or sent t
 
 Settings in `/plugin`: "Show the session card" (off switch), "Card model", and "Keep the pending list on the card".
 
-`hooks/detect.ts` is a byte-identical copy of `plugins/prompt-secret-screen/hooks/detect.ts` (commit 0ef6100); CI fails if the two differ.
+`hooks/detect.ts` is a byte-identical copy of `plugins/prompt-secret-screen/hooks/detect.ts` in [claude-mods](https://github.com/Ars-Paulina/claude-mods); its checks fail if the two differ.
+
+## Release
+
+1. Bump `version` in `.claude-plugin/plugin.json` and merge to main here.
+2. In claude-mods, set `sha` (and `version`) of the session-board entry in `.claude-plugin/marketplace.json` to that commit.
+
+## Test
+
+```
+claude plugin validate . && claude plugin test .
+```
+
+This code lived in claude-mods until 0.3.4; its history came along.

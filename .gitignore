@@ -1,0 +1,23 @@
+# Claude Code's generated types, regenerable
+/.claude-plugin/types/
+# graft's local graph cache, regenerable (run `graft build`)
+/graft/
+# Local only: this folder's own notes, tracking docs and session files
+/STATE.md
+/ROADMAP.md
+/ARCHITECTURE.md
+/RESEARCH.md
+/CHANGELOG.md
+/DECISIONS.md
+/SESSIONS.md
+/PLAN.md
+/CLAUDE.md
+/CLAUDE.local.md
+/.ignore
+/.mcp.json
+/.claude/
+/.track.lock
+*.md.*.tmp
+*.log
+*.bak
+.DS_Store

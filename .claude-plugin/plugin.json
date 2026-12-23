@@ -1,6 +1,6 @@
 {
   "name": "session-board",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "One calm card above the prompt: what this session is about, whose turn it is, what is pending and the next step",
   "author": {
     "name": "Pedro Malla"
@@ -27,5 +27,5 @@
   },
   "types": "./types/index.d.ts",
   "license": "MIT",
-  "repository": "https://github.com/Ars-Paulina/claude-mods"
+  "repository": "https://github.com/Ars-Paulina/session-board"
 }
