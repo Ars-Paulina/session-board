@@ -601,3 +601,26 @@ test('haikuPending off: replies are not read, so set still writes the list', { o
   await setPending($, ['mine'])
   expect(saved(store).pending).toEqual([{ n: 1, text: 'mine' }])
 })
+
+test('the guide is short: blocked, stage, and the fields a reply did not carry', async ($, on) => {
+  engine(on)
+  on('prompt.compose', () => ({ sections: [] }))
+  await start($)
+
+  const r: any = await $.prompt.compose({ promptModel: 'claude-sonnet-5-6', outputStyle: null, tools: [], traits: [], surfaces: ['terminal'] } as never)
+  const guide = r.sections.find((s: any) => s.id === 'session-board:guide').text
+
+  expect(guide).toContain('mcp__session-board__set')
+  expect(guide).toContain('blocked: true when you cannot continue without the user')
+  expect(guide).toContain('stage (planning|building|testing|finished)')
+  expect(guide).toContain('⏳')
+  expect(guide).toContain('👉')
+  expect(guide).toContain('or a changed value')
+  expect(guide).toContain('Skip the call when nothing changed')
+  expect(guide).toContain('goal if the user changes the purpose')
+  expect(guide).not.toContain('Set goal')
+  expect(guide).toContain('topic if a reply has no ⏳ or 👉 line')
+  expect(guide).toContain('pending (<=5 short items) if no ⏳ line')
+  expect(guide).toContain('next (one line) if no 👉 line')
+  expect(guide.length).toBeLessThan(450)
+})
