@@ -7,13 +7,13 @@ import { apply, card, isOld, normalize, type Note } from './note'
 
 const TOOL = 'mcp__session-board__set'
 
-// The card fills itself from replies that carry a ⏳ or 👉 line (without one the background call is skipped), so
-// only ask for what would otherwise go stale.
+// The card fills itself from replies that carry a ⏳ or 👉 line (without one, and once a goal is known, the
+// background call is skipped), so only ask for what would otherwise go stale.
 const GUIDE =
   `Session board: the card above the prompt fills itself from your replies. Call ${TOOL} only ` +
-  'with blocked: true when you cannot continue without the user, or for a value that changed: ' +
-  'stage (planning|building|testing|finished); topic or goal if a reply has no ⏳ or 👉 line; pending (<=5 short items) ' +
-  'if it has no ⏳ line; next (one line) if it has no 👉 line. Skip the call when nothing changed.'
+  'for blocked: true when you cannot continue without the user, or a changed value: ' +
+  'stage (planning|building|testing|finished); goal if the user changes the purpose; topic if a reply has no ⏳ or 👉 line; ' +
+  'pending (<=5 short items) if no ⏳ line; next (one line) if no 👉 line. Skip the call when nothing changed.'
 
 const note = atom({ plugin: 'session-board', key: 'note' } as const, null)
 const minute = atom({ plugin: 'session-board', key: 'minute' } as const, 0)
